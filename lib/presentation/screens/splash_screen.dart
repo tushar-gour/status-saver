@@ -8,27 +8,50 @@ import '../bloc/settings/settings_state.dart';
 import 'home_screen.dart';
 import 'language_selection_screen.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   static const String routeName = 'splash';
   static const String routePath = '/';
 
   @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  bool _didNavigate = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      _navigateIfReady(context.read<SettingsBloc>().state);
+    });
+  }
+
+  void _navigateIfReady(SettingsState state) {
+    if (_didNavigate || !state.isReady || !mounted) {
+      return;
+    }
+
+    _didNavigate = true;
+    if (state.hasSelectedLanguage) {
+      context.go(HomeScreen.routePath);
+    } else {
+      context.go(LanguageSelectionScreen.routePath);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<SettingsBloc, SettingsState>(
       listenWhen: (SettingsState previous, SettingsState current) =>
-          previous.isReady != current.isReady,
+          previous != current,
       listener: (BuildContext context, SettingsState state) {
-        if (!state.isReady) {
-          return;
-        }
-
-        if (state.hasSelectedLanguage) {
-          context.go(HomeScreen.routePath);
-        } else {
-          context.go(LanguageSelectionScreen.routePath);
-        }
+        _navigateIfReady(state);
       },
       child: Scaffold(
         body: Container(

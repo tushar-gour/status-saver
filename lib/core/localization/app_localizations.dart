@@ -39,9 +39,7 @@ class AppLocalizations {
       'permissionDescription': 'Allow access to load WhatsApp statuses.',
       'grantPermission': 'Grant permission',
       'openSettings': 'Open settings',
-      'pickFolder': 'Pick folder',
       'noStatusesTitle': 'No statuses found',
-      'noStatusesDescription': 'Open WhatsApp and view some statuses first.',
       'imagesTabEmpty': 'No image statuses available',
       'videosTabEmpty': 'No video statuses available',
       'pullToRefresh': 'Pull to refresh',
@@ -61,10 +59,6 @@ class AppLocalizations {
       'switchTheme': 'Switch theme',
       'themeDark': 'Dark mode',
       'themeLight': 'Light mode',
-      'languageChanged': 'Language updated',
-      'folderPicked': 'Folder added',
-      'folderPickFailed': 'Folder select failed',
-      'statusPermissionNeeded': 'Permission denied',
       'somethingWentWrong': 'Something went wrong',
       'whatsappShareHint': 'Open WhatsApp and choose Status',
       'refresh': 'Refresh',
@@ -84,9 +78,7 @@ class AppLocalizations {
       'permissionDescription': 'व्हाट्सऐप स्टेटस लोड करने के लिए अनुमति दें।',
       'grantPermission': 'अनुमति दें',
       'openSettings': 'सेटिंग खोलें',
-      'pickFolder': 'फ़ोल्डर चुनें',
       'noStatusesTitle': 'कोई स्टेटस नहीं मिला',
-      'noStatusesDescription': 'पहले व्हाट्सऐप में कुछ स्टेटस देखें।',
       'imagesTabEmpty': 'कोई इमेज स्टेटस उपलब्ध नहीं',
       'videosTabEmpty': 'कोई वीडियो स्टेटस उपलब्ध नहीं',
       'pullToRefresh': 'रीफ्रेश करने के लिए नीचे खींचें',
@@ -106,10 +98,6 @@ class AppLocalizations {
       'switchTheme': 'थीम बदलें',
       'themeDark': 'डार्क मोड',
       'themeLight': 'लाइट मोड',
-      'languageChanged': 'भाषा अपडेट हुई',
-      'folderPicked': 'फ़ोल्डर जोड़ा गया',
-      'folderPickFailed': 'फ़ोल्डर चयन विफल',
-      'statusPermissionNeeded': 'अनुमति अस्वीकृत',
       'somethingWentWrong': 'कुछ गलत हुआ',
       'whatsappShareHint': 'व्हाट्सऐप खोलें और स्टेटस चुनें',
       'refresh': 'रीफ्रेश',
@@ -149,11 +137,7 @@ class AppLocalizations {
 
   String get openSettings => _value('openSettings');
 
-  String get pickFolder => _value('pickFolder');
-
   String get noStatusesTitle => _value('noStatusesTitle');
-
-  String get noStatusesDescription => _value('noStatusesDescription');
 
   String get imagesTabEmpty => _value('imagesTabEmpty');
 
@@ -192,14 +176,6 @@ class AppLocalizations {
   String get themeDark => _value('themeDark');
 
   String get themeLight => _value('themeLight');
-
-  String get languageChanged => _value('languageChanged');
-
-  String get folderPicked => _value('folderPicked');
-
-  String get folderPickFailed => _value('folderPickFailed');
-
-  String get statusPermissionNeeded => _value('statusPermissionNeeded');
 
   String get somethingWentWrong => _value('somethingWentWrong');
 

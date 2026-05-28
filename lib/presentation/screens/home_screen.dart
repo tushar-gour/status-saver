@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/snackbar_helper.dart';
-import '../../domain/entities/status_media.dart';
 import '../bloc/settings/settings_bloc.dart';
 import '../bloc/settings/settings_event.dart';
 import '../bloc/settings/settings_state.dart';
@@ -17,9 +14,9 @@ import '../widgets/empty_state_widget.dart';
 import '../widgets/language_selector_sheet.dart';
 import '../widgets/loading_shimmer_grid.dart';
 import '../widgets/permission_denied_widget.dart';
+import '../widgets/recent_saved_section.dart';
 import '../widgets/status_app_bar.dart';
-import '../widgets/status_card.dart';
-import 'preview_screen.dart';
+import '../widgets/status_grid.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -113,12 +110,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     onGrant: () {
                       context.read<StatusBloc>().add(const StatusesRequested());
                     },
-                    onOpenSettings: () => openAppSettings(),
-                    onPickFolder: () {
-                      context.read<StatusBloc>().add(
-                        const PickCustomFolderRequested(),
-                      );
-                    },
+                    onOpenSettings: () => context.read<StatusBloc>().add(
+                      const PermissionSettingsPressed(),
+                    ),
                   );
                 }
 
@@ -134,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   children: <Widget>[
                     if (state.recentSaved.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 6),
-                      _RecentSavedSection(items: state.recentSaved),
+                      RecentSavedSection(items: state.recentSaved),
                     ],
                     TabBar(
                       tabs: <Widget>[
@@ -145,13 +139,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     Expanded(
                       child: TabBarView(
                         children: <Widget>[
-                          _StatusGrid(
+                          StatusGrid(
                             items: state.images,
                             emptyTitle: context.l10n.noStatusesTitle,
                             emptySubtitle: context.l10n.imagesTabEmpty,
                             onRefresh: _onRefresh,
                           ),
-                          _StatusGrid(
+                          StatusGrid(
                             items: state.videos,
                             emptyTitle: context.l10n.noStatusesTitle,
                             emptySubtitle: context.l10n.videosTabEmpty,
@@ -185,114 +179,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           },
         );
       },
-    );
-  }
-}
-
-class _RecentSavedSection extends StatelessWidget {
-  const _RecentSavedSection({required this.items});
-
-  final List<StatusMedia> items;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
-          child: Row(
-            children: <Widget>[
-              Text(
-                context.l10n.recentSaved,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 136,
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            scrollDirection: Axis.horizontal,
-            itemCount: items.length,
-            separatorBuilder: (BuildContext context, int index) =>
-                const SizedBox(width: 10),
-            itemBuilder: (BuildContext context, int index) {
-              final StatusMedia media = items[index];
-              return SizedBox(
-                width: 106,
-                child: StatusCard(
-                  media: media,
-                  compact: true,
-                  onTap: () =>
-                      context.push(PreviewScreen.routePath, extra: media),
-                ),
-              );
-            },
-          ),
-        ),
-        const SizedBox(height: 8),
-      ],
-    );
-  }
-}
-
-class _StatusGrid extends StatelessWidget {
-  const _StatusGrid({
-    required this.items,
-    required this.emptyTitle,
-    required this.emptySubtitle,
-    required this.onRefresh,
-  });
-
-  final List<StatusMedia> items;
-  final String emptyTitle;
-  final String emptySubtitle;
-  final Future<void> Function() onRefresh;
-
-  @override
-  Widget build(BuildContext context) {
-    if (items.isEmpty) {
-      return RefreshIndicator(
-        onRefresh: onRefresh,
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: <Widget>[
-            SizedBox(
-              height: MediaQuery.of(context).size.height * 0.58,
-              child: EmptyStateWidget(
-                title: emptyTitle,
-                subtitle: emptySubtitle,
-                icon: Icons.hourglass_empty_rounded,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: GridView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-        physics: const AlwaysScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 0.76,
-        ),
-        itemCount: items.length,
-        itemBuilder: (_, int index) {
-          final StatusMedia media = items[index];
-          return StatusCard(
-            media: media,
-            onTap: () => context.push(PreviewScreen.routePath, extra: media),
-          );
-        },
-      ),
     );
   }
 }

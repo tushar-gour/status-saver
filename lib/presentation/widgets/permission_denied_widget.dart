@@ -8,13 +8,11 @@ class PermissionDeniedWidget extends StatelessWidget {
     required this.isPermanentlyDenied,
     required this.onGrant,
     required this.onOpenSettings,
-    required this.onPickFolder,
   });
 
   final bool isPermanentlyDenied;
   final VoidCallback onGrant;
   final VoidCallback onOpenSettings;
-  final VoidCallback onPickFolder;
 
   @override
   Widget build(BuildContext context) {
@@ -44,26 +42,14 @@ class PermissionDeniedWidget extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: <Widget>[
-                FilledButton.icon(
-                  onPressed: isPermanentlyDenied ? onOpenSettings : onGrant,
-                  icon: const Icon(Icons.lock_open_rounded),
-                  label: Text(
-                    isPermanentlyDenied
-                        ? context.l10n.openSettings
-                        : context.l10n.grantPermission,
-                  ),
-                ),
-                OutlinedButton.icon(
-                  onPressed: onPickFolder,
-                  icon: const Icon(Icons.folder_copy_outlined),
-                  label: Text(context.l10n.pickFolder),
-                ),
-              ],
+            FilledButton.icon(
+              onPressed: isPermanentlyDenied ? onOpenSettings : onGrant,
+              icon: const Icon(Icons.lock_open_rounded),
+              label: Text(
+                isPermanentlyDenied
+                    ? context.l10n.openSettings
+                    : context.l10n.grantPermission,
+              ),
             ),
           ],
         ),

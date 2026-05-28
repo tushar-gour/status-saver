@@ -22,8 +22,8 @@ class StatusesRefreshed extends StatusEvent {
   const StatusesRefreshed();
 }
 
-class PickCustomFolderRequested extends StatusEvent {
-  const PickCustomFolderRequested();
+class PermissionSettingsPressed extends StatusEvent {
+  const PermissionSettingsPressed();
 }
 
 class SaveStatusPressed extends StatusEvent {

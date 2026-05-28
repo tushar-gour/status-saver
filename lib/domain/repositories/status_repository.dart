@@ -13,6 +13,4 @@ abstract interface class StatusRepository {
   Future<ActionResult> setAsWhatsAppStatus(StatusMedia media);
 
   Future<ActionResult> deleteSavedStatus(StatusMedia media);
-
-  Future<ActionResult> pickAndSaveCustomFolder();
 }

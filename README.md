@@ -1,16 +1,58 @@
-# statussaver
+# Status Saver
 
-Whatsapp status media save and share.
+Production-ready Flutter Android app for saving WhatsApp image and video statuses to `DCIM/StatusSaver`.
 
-## Getting Started
+## Stack
 
-This project is a starting point for a Flutter application.
+- Flutter, Dart
+- Bloc state management
+- go_router navigation
+- SharedPreferences settings
+- permission_handler permissions
+- photo_manager gallery writes
+- share_plus sharing
+- video_player previews
+- intl localization
 
-A few resources to get you started if this is your first Flutter project:
+## Architecture
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```txt
+lib/
+├── core/
+├── data/
+├── domain/
+└── presentation/
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Android Permissions
+
+The app requests media permissions by Android version:
+
+- Android 13+: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`
+- Android 10-12: `READ_EXTERNAL_STORAGE`
+- Android 10 legacy support: `requestLegacyExternalStorage`
+
+No folder picker or broad storage access is used.
+
+## Release Signing
+
+Create `android/key.properties` from `android/key.properties.example`.
+
+```properties
+storePassword=your-password
+keyPassword=your-password
+keyAlias=status-saver
+storeFile=../release/status-saver.jks
+```
+
+Keep keystore files outside Git.
+
+## Validation
+
+```bash
+flutter pub get
+dart format .
+flutter analyze
+flutter test
+flutter build appbundle --release
+```

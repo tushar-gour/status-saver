@@ -41,7 +41,6 @@ class _StatusSaverAppState extends State<StatusSaverApp> {
       deleteSavedStatusUseCase: widget.dependencies.deleteSavedStatusUseCase,
       shareStatusUseCase: widget.dependencies.shareStatusUseCase,
       setWhatsAppStatusUseCase: widget.dependencies.setWhatsAppStatusUseCase,
-      selectStatusFolderUseCase: widget.dependencies.selectStatusFolderUseCase,
     );
 
     _appRouter = AppRouter();

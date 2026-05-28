@@ -16,8 +16,6 @@ class ActionMessageMapper {
       'share_failed' => l10n.shareFailed,
       'deleted_success' => l10n.deleteSuccess,
       'delete_failed' => l10n.deleteFailed,
-      'folder_added' => l10n.folderPicked,
-      'folder_pick_failed' => l10n.folderPickFailed,
       'whatsapp_opened' => l10n.whatsappShareHint,
       _ => l10n.somethingWentWrong,
     };

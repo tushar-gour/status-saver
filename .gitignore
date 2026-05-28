@@ -8,6 +8,7 @@
 .build/
 .buildlog/
 .history
+.tmp/
 .svn/
 .swiftpm/
 migrate_working_dir/
@@ -32,6 +33,10 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+android/key.properties
+android/release/
+*.jks
+*.keystore
 
 # Symbolication related
 app.*.symbols
@@ -40,6 +45,7 @@ app.*.symbols
 app.*.map.json
 
 # Android Studio will place build artifacts here
+/android/build/
 /android/app/debug
 /android/app/profile
 /android/app/release

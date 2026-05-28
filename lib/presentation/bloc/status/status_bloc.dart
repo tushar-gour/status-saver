@@ -8,7 +8,6 @@ import '../../../domain/usecases/delete_saved_status_usecase.dart';
 import '../../../domain/usecases/get_recent_saved_usecase.dart';
 import '../../../domain/usecases/get_statuses_usecase.dart';
 import '../../../domain/usecases/save_status_usecase.dart';
-import '../../../domain/usecases/select_status_folder_usecase.dart';
 import '../../../domain/usecases/set_whatsapp_status_usecase.dart';
 import '../../../domain/usecases/share_status_usecase.dart';
 import 'status_event.dart';
@@ -23,7 +22,6 @@ class StatusBloc extends Bloc<StatusEvent, StatusState> {
     required DeleteSavedStatusUseCase deleteSavedStatusUseCase,
     required ShareStatusUseCase shareStatusUseCase,
     required SetWhatsAppStatusUseCase setWhatsAppStatusUseCase,
-    required SelectStatusFolderUseCase selectStatusFolderUseCase,
   }) : _permissionService = permissionService,
        _getStatusesUseCase = getStatusesUseCase,
        _getRecentSavedUseCase = getRecentSavedUseCase,
@@ -31,11 +29,10 @@ class StatusBloc extends Bloc<StatusEvent, StatusState> {
        _deleteSavedStatusUseCase = deleteSavedStatusUseCase,
        _shareStatusUseCase = shareStatusUseCase,
        _setWhatsAppStatusUseCase = setWhatsAppStatusUseCase,
-       _selectStatusFolderUseCase = selectStatusFolderUseCase,
        super(const StatusState.initial()) {
     on<StatusesRequested>(_onStatusesRequested);
     on<StatusesRefreshed>(_onStatusesRefreshed);
-    on<PickCustomFolderRequested>(_onPickCustomFolderRequested);
+    on<PermissionSettingsPressed>(_onPermissionSettingsPressed);
     on<SaveStatusPressed>(_onSaveStatusPressed);
     on<ShareStatusPressed>(_onShareStatusPressed);
     on<SetWhatsAppStatusPressed>(_onSetWhatsAppStatusPressed);
@@ -50,7 +47,6 @@ class StatusBloc extends Bloc<StatusEvent, StatusState> {
   final DeleteSavedStatusUseCase _deleteSavedStatusUseCase;
   final ShareStatusUseCase _shareStatusUseCase;
   final SetWhatsAppStatusUseCase _setWhatsAppStatusUseCase;
-  final SelectStatusFolderUseCase _selectStatusFolderUseCase;
 
   Future<void> _onStatusesRequested(
     StatusesRequested event,
@@ -120,24 +116,11 @@ class StatusBloc extends Bloc<StatusEvent, StatusState> {
     }
   }
 
-  Future<void> _onPickCustomFolderRequested(
-    PickCustomFolderRequested event,
+  Future<void> _onPermissionSettingsPressed(
+    PermissionSettingsPressed event,
     Emitter<StatusState> emit,
   ) async {
-    emit(state.copyWith(isActionLoading: true, clearAction: true));
-    final ActionResult result = await _selectStatusFolderUseCase();
-    emit(
-      state.copyWith(
-        isActionLoading: false,
-        actionMessageKey: result.message,
-        actionSuccess: result.success,
-        actionNonce: state.actionNonce + 1,
-      ),
-    );
-
-    if (result.success) {
-      add(const StatusesRequested(requestPermission: false));
-    }
+    await _permissionService.openSettings();
   }
 
   Future<void> _onSaveStatusPressed(
